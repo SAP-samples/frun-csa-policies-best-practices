@@ -1,0 +1,1359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This FRUN CSA policy contains rules to check the following ABAP Security Notes published on PatchDay 2026-12:
+
+[p1-CVSS 9.0] 0003808549 BC-CST-WDP - [CVE-2026-120161] Memory Corruption vulnerability in SAP Web Dispatcher (EPP Processing) (Version 7)
+[p2-CVSS 8.1] 0003801685 BC-CST-IC - [CVE-2026-89109] Missing Authorization Check in SAP NetWeaver AS ABAP and ABAP Platform (ICM) (Version 3)
+[p2-CVSS 8.2] 0003809953 BC-FES-IGS - [CVE-2026-120008] Memory Corruption Vulnerability in SAP NetWeaver (Internet Graphics Service) (Version 9)
+[p2-CVSS 7.5] 0003809934 BC-FES-IGS - [CVE-2026-109807, CVE-2026-109806] Multiple Vulnerabilities in SAP NetWeaver (Internet Graphics Service) (Version 8)
+[p2-CVSS 7.4] 0003850592 BC-CCM-MON - [CVE-2026-135833] Missing Authorization Check in SAP NetWeaver AS ABAP (CCMS Monitoring) (Version 11)
+[p2-CVSS 7.5] 0003769768 BC-SEC-CRYPTOLIB - [Multiple CVEs] Multiple Vulnerabilities in SAP NetWeaver (CommonCryptoLib) - CCL 8.6.6 (Version 9)
+[p2-CVSS 7.5] 0003809047 BC-CST-GW - [CVE-2026-120162] Information Disclosure Vulnerability in SAP Gateway (Version 6)
+[p2-CVSS 7.5] 0003830809 BC-CST-MS - [CVE-2026-120179] Information Disclosure Vulnerability in SAP NetWeaver (Message Server) (Version 6)
+[p2-CVSS 7.5] 0003805394 BC-CST-DP - [CVE-2026-120174] Parsing/Deserialization Vulnerability in SAP Extended Passport (EPP) Processing (Version 4)
+[p3-CVSS 6.5] 0003847729 PA-ESS-XX-WDA - [CVE-2026-135835] Multiple Vulnerabilities in SAP HCM (EA-HRRXX) (Version 9)
+[p3-CVSS 6.1] 0003678417 CA-DMS-OP - [CVE-2026-0505] Multiple vulnerabilities in BSP Applications of SAP Document Management System (Version 18)
+[p3-CVSS 4.3] 0003840427 PA-ESS-XX-WDA - [CVE-2026-135830] Multiple Vulnerabilities in SAP HCM Employee Profile (EA-HRGXX) (Version 5)
+[p3-CVSS 4.3] 0003794344 BC-XI-IS-WKB - [CVE-2026-120165] Missing Authorization Check in SAP NetWeaver Process Integration (ABAP XI Integration Engine) (Version 4)
+[p3-CVSS 5.9] 0003802248 BC-FES-IGS - [Multiple CVEs] Multiple Vulnerabilities in SAP NetWeaver (IGS) (Version 4)
+[p4-CVSS 4.3] 0003673181 CA-MDG-CMP-BP - [CVE-2026-44750] Missing Authorization check in SAP MDG (Review Match Groups Application) (Version 10)
+
+
+The policy does not check the following Security Notes:
+[p1-CVSS 10.0] 0003847861 SCC-COM - [CVE-2026-120171] Missing Authorization Check in SAP Commerce Cloud (yForms) (Version 6)
+[p1-CVSS 10.0] 0003850693 CP-XF-KY - [CVE-2026-120164] Authorization Bypass in SAP BTP Kyma Runtime (Version 2)
+[p1-CVSS 9.8] 0003848885 G-FUN-ED - [Multiple CVEs] Server-Side Template Injection in SEEBURGER BIS (Version 7)
+[p1-CVSS 9.6] 0003851941 CP-FND-S - [CVE-2026-120166] Code Injection in SAP Cloud SDK for JavaScript OpenAPI Generator (Version 1)
+[p1-CVSS 9.1] 0003804938 HAN-DB - [CVE-2026-120172] Memory Corruption vulnerability in SAP HANA (network protocol handler) (Version 7)
+[p1-CVSS 9.1] 0003846764 C-CLA-EN - [CVE-2026-91403] Improper Certificate Validation in SAP Commerce Cloud (Version 7)
+[p2-CVSS 8.1] 0003854530 EC-SCC-CLA-ENV-EMD - [CVE-2026-111497] Multiple Node.js Vulnerabilities in SAP Commerce Cloud JavaScript Storefront (Version 5)
+[p2-CVSS 7.5] 0003843777 BC-SRV-FP - [Multiple CVEs] Memory Corruption in SAP NetWeaver AS Java (Adobe Document Services) - OpenSSL 3.0.22 (Version 11)
+[p2-CVSS 7.5] 0003859058 HAN-DB-SEC - [Multiple CVEs] Multiple Vulnerabilities in CommonCryptoLib used by SAP HANA and SAP HANA Cloud (Version 6)
+[p2-CVSS 7.5] 0003859176 BC-SYB-SQA - [Multiple CVEs] Multiple Vulnerabilities in CommonCryptoLib used by SAP SQL Anywhere (Version 7)
+[p2-CVSS 7.5] 0003859202 BC-SYB-IQ - [Multiple CVEs] Multiple Vulnerabilities in CommonCryptoLib used by SAP IQ (Version 6)
+[p3-CVSS 6.8] 0003810436 BC-MID-SCC - [Multiple CVEs] Multiple Vulnerabilities in SAP Cloud Connector (Version 9)
+[p3-CVSS 6.7] 0003848696 SBO-CRO-SEC - [CVE-2026-120168] DLL Hijacking in SAP Business One 
+[p3-CVSS 6.6] 0003844406 MFG-MII - [CVE-2026-120176] SSRF in SAP Manufacturing Integration and Intelligence (MII) (XMII) (Version 9)
+[p3-CVSS 6.1] 0003838798 MFG-MII - [CVE-2026-120175] Open Redirect in SAP Manufacturing Integration and Intelligence (OEE) (Version 9)
+[p3-CVSS 6.1] 0003794300 EP-PIN-NAV - [CVE-2026-120170] Cross-Site Scripting (XSS) vulnerability in SAP NetWeaver Enterprise Portal (EP-BASIS) (Version 3)
+[p3-CVSS 5.4] 0003801121 EP-PIN-AI - [CVE-2026-120178] Cross-Site Scripting (XSS) vulnerability in SAP NetWeaver Enterprise Portal (EP-RUNTIME) (Version 4)
+[p3-CVSS 5.3] 0003839073 BC-XI-CON-JWS - [CVE-2026-120169] Missing Authentication Check in SAP NetWeaver Process Orchestration (JWS adapter) (SAP_XIAF) (Version 8)
+[p3-CVSS 5.3] 0003800143 BI-BIP-CM - [Multiple CVEs] Multiple Vulnerabilities in Oracle Java SE within SAP BusinessObjects BI Platform (Version 9)
+[p3-CVSS 5.2] 0003810430 BC-MID-SCC - [CVE-2026-144755] Code Injection in SAP Cloud Connector (Version 3)
+[p3-CVSS 4.3] 0003794055 BC-JAS-WEB - [CVE-2026-120167] Missing Authorization Check in SAP NetWeaver AS Java (Web Container) (ENGINEAPI) (Version 4)
+[p3-CVSS 4.3] 0003778287 BC-ESI-UDDI - [CVE-2026-120173] Information Disclosure in SAP NetWeaver Java (UDDI Client) (SR-UI) (Version 8)
+[p4-CVSS 0.0] 0003854476 BC-CP-CF-OSAAS - Authentication to SAP BTP Object Store As A Service is failing 
+
+
+SAP Security: PatchDay_2026-12
+Version: 001
+Date:    10.12.2026
+-->
+<targetsystem desc="SNotes of PatchDay: 2026-12" id="PatchDay_2026-12" multisql="Yes" version="0000">
+
+  <!-- PRIO HOTNEWS -->
+  
+  <!-- SAP WebDispatcher / Content Server / HANA -->
+  <!-- [p1-CVSS 9.0] BC-CST-WDP 0003808549 - [CVE-2026-120161] Memory Corruption vulnerability in SAP Web Dispatcher (EPP Processing) (Version 7) -->
+  <!-- Workaround: Remove icm/enable_dtrace from profile/config and restart. FAQ: 3842849. -->
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p1-CVSS 9.0] [CVE-2026-120161] BC-CST-WDP - WebDispatcher patch required for SNote 3808549v7" id="0003808549_w" not_found="ignore" system_attributes="SYSTEM_TYPE:WEBDISP">
+      <compliant>(
+      ( COMPONENT = 'WEBDISP' and VERSION like '7.22%' and LPAD(SP,4,'0') &gt;= '1612' )
+        <!-- WEBDISP 7.22_EXT SP1612 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.53' and LPAD(SP,4,'0') &gt;= '1610' )
+        <!-- WEBDISP 7.53 SP1610 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.54' and LPAD(SP,4,'0') &gt;= '0646' )
+        <!-- WEBDISP 7.54 SP646 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.77' and LPAD(SP,4,'0') &gt;= '0912' )
+        <!-- WEBDISP 7.77 SP912 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.93' and LPAD(SP,4,'0') &gt;= '0412' )
+        <!-- WEBDISP 7.93 SP412 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '9.16' and LPAD(SP,4,'0') &gt;= '0100' )
+        <!-- WEBDISP 9.16 SP100 (same EPP class as 3747649; fix confirmed per note Reason section) -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'WEBDISP' and VERSION like '7.22%' and LPAD(SP,4,'0') &lt; '1612' )
+        <!-- WEBDISP 7.22_EXT SP1612 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.53' and LPAD(SP,4,'0') &lt; '1610' )
+        <!-- WEBDISP 7.53 SP1610 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.54' and LPAD(SP,4,'0') &lt; '0646' )
+        <!-- WEBDISP 7.54 SP646 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.77' and LPAD(SP,4,'0') &lt; '0912' )
+        <!-- WEBDISP 7.77 SP912 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.93' and LPAD(SP,4,'0') &lt; '0412' )
+        <!-- WEBDISP 7.93 SP412 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '9.16' and LPAD(SP,4,'0') &lt; '0100' )
+        <!-- WEBDISP 9.16 SP100 (same EPP class as 3747649; fix confirmed per note Reason section) -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  
+  <configstore name="COMP_LEVEL" >
+    <checkitem desc="[p1-CVSS 9.0] [CVE-2026-120161] BC-CST-WDP - Content Server patch required for SNote 3808549v7" id="0003808549_cs" not_found="ignore">
+      <compliant>(
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.53' and LPAD(SP,4,'0') &gt;= '1612' )
+        <!-- CONTSERV 7.53 SP1612 -->
+        or
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.54' and LPAD(SP,4,'0') &gt;= '0651' )
+        <!-- CONTSERV 7.54 SP651 -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.53' and LPAD(SP,4,'0') &lt; '1612' )
+        <!-- CONTSERV 7.53 SP1612 -->
+        or
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.54' and LPAD(SP,4,'0') &lt; '0651' )
+        <!-- CONTSERV 7.54 SP651 -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- Parameter checks: icm/enable_dtrace=TRUE or 1 enables EPP exposure (3808549 / 3747649 vulnerability class) -->
+  <configstore name="ABAP_INSTANCE_PAHI">
+    <checkitem desc="[EPP exposure check] BC-CST-WDP - icm/enable_dtrace enabled on ABAP system (remove parameter; for patch remediation see SAP Note 3747649)" id="0003808549_p" not_found="ignore">
+      <compliant>NAME = 'icm/enable_dtrace' and not (upper(VALUE) = 'TRUE' or VALUE = '1')</compliant>
+      <noncompliant>NAME = 'icm/enable_dtrace' and (upper(VALUE) = 'TRUE' or VALUE = '1')</noncompliant>
+    </checkitem>
+  </configstore>
+  
+  <configstore name="Parameters" >
+    <checkitem desc="[p1-CVSS 9.0] [CVE-2026-120161] BC-CST-WDP - icm/enable_dtrace enabled on Web Dispatcher (SNote 3808549v7 exploitable — patch and/or remove parameter)" id="0003808549_p" not_found="ignore">
+      <compliant>NAME = 'icm/enable_dtrace' and not (upper(VALUE) = 'TRUE' or VALUE = '1')</compliant>
+      <noncompliant>NAME = 'icm/enable_dtrace' and (upper(VALUE) = 'TRUE' or VALUE = '1')</noncompliant>
+    </checkitem>
+  </configstore>
+  
+  <!-- PRIO HIGH -->
+  <!-- AS ABAP -->
+  <!-- [p2-CVSS 8.1] BC-CST-IC 0003801685 - [CVE-2026-89109] Missing Authorization Check in SAP NetWeaver AS ABAP and ABAP Platform (ICM) (Version 3) -->
+  <configstore name="ABAP_NOTES">
+    <checkitem desc="[p2-CVSS 8.1] [CVE-2026-89109] BC-CST-IC - Note 0003801685 exists" id="0003801685" operator="check_note">
+      <compliant>NOTE = '0003801685' and PRSTATUS = 'E'</compliant>
+      <noncompliant/>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p2-CVSS 8.1] [CVE-2026-89109] BC-CST-IC - Note 0003801685 missing and solution with SP available" id="0003801685" not_found="ignore" operator="check_note:0003801685">
+      <compliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and not( (lpad(SP,4,'0'))  &lt; '0040' )   )
+        <!-- SAP_BASIS 731 SAPKB73140 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and not( (lpad(SP,4,'0'))  &lt; '0037' )   )
+        <!-- SAP_BASIS 740 SAPKB74037 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and not( (lpad(SP,4,'0'))  &lt; '0038' )   )
+        <!-- SAP_BASIS 750 SAPK-75038INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and not( (lpad(SP,4,'0'))  &lt; '0020' )   )
+        <!-- SAP_BASIS 752 SAPK-75220INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and not( (lpad(SP,4,'0'))  &lt; '0018' )   )
+        <!-- SAP_BASIS 753 SAPK-75318INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and not( (lpad(SP,4,'0'))  &lt; '0016' )   )
+        <!-- SAP_BASIS 754 SAPK-75416INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and not( (lpad(SP,4,'0'))  &lt; '0014' )   )
+        <!-- SAP_BASIS 755 SAPK-75514INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and not( (lpad(SP,4,'0'))  &lt; '0012' )   )
+        <!-- SAP_BASIS 756 SAPK-75612INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and not( (lpad(SP,4,'0'))  &lt; '0009' )   )
+        <!-- SAP_BASIS 757 SAPK-75709INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and not( (lpad(SP,4,'0'))  &lt; '0007' )   )
+        <!-- SAP_BASIS 758 SAPK-75807INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and not( (lpad(SP,4,'0'))  &lt; '0003' )   )
+        <!-- SAP_BASIS 816 SAPK-81603INSAPBASIS -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and (lpad(SP,4,'0'))  &lt; '0040' )
+        <!-- SAP_BASIS 731 SAPKB73140 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and (lpad(SP,4,'0'))  &lt; '0037' )
+        <!-- SAP_BASIS 740 SAPKB74037 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and (lpad(SP,4,'0'))  &lt; '0038' )
+        <!-- SAP_BASIS 750 SAPK-75038INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and (lpad(SP,4,'0'))  &lt; '0020' )
+        <!-- SAP_BASIS 752 SAPK-75220INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and (lpad(SP,4,'0'))  &lt; '0018' )
+        <!-- SAP_BASIS 753 SAPK-75318INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and (lpad(SP,4,'0'))  &lt; '0016' )
+        <!-- SAP_BASIS 754 SAPK-75416INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and (lpad(SP,4,'0'))  &lt; '0014' )
+        <!-- SAP_BASIS 755 SAPK-75514INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and (lpad(SP,4,'0'))  &lt; '0012' )
+        <!-- SAP_BASIS 756 SAPK-75612INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and (lpad(SP,4,'0'))  &lt; '0009' )
+        <!-- SAP_BASIS 757 SAPK-75709INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and (lpad(SP,4,'0'))  &lt; '0007' )
+        <!-- SAP_BASIS 758 SAPK-75807INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and (lpad(SP,4,'0'))  &lt; '0003' )
+        <!-- SAP_BASIS 816 SAPK-81603INSAPBASIS -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p2-CVSS 8.1] [CVE-2026-89109] BC-CST-IC - Note 0003801685 missing and applicable using Correction Instruction" id="0003801685" not_found="ignore" operator="check_note:0003801685">
+      <compliant/>
+      <noncompliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '700' and lpad(SP,4,'0') between '0013' and '9999' )
+        <!-- SAP_BASIS 700 from SAPKB70013 (CI only; no SP fix available) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '701' and lpad(SP,4,'0') between '0000' and '9999' )
+        <!-- SAP_BASIS 701 ALL SUPP. PACKAGES (CI only; no SP fix available) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '702' and lpad(SP,4,'0') between '0005' and '9999' )
+        <!-- SAP_BASIS 702 from SAPKB70205 (CI only; no SP fix available) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and lpad(SP,4,'0') between '0001' and '0039' )
+        <!-- SAP_BASIS 731 SAPKB73101 - SAPKB73139 -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and lpad(SP,4,'0') between '0008' and '0036' )
+        <!-- SAP_BASIS 740 SAPKB74008 - SAPKB74036 -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and lpad(SP,4,'0') between '0000' and '0037' )
+        <!-- SAP_BASIS 750 750 - SAPK-75037INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '751' and lpad(SP,4,'0') between '0000' and '9999' )
+        <!-- SAP_BASIS 751 ALL SUPP. PACKAGES (CI only; no SP fix available) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and lpad(SP,4,'0') between '0000' and '0019' )
+        <!-- SAP_BASIS 752 752 - SAPK-75219INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and lpad(SP,4,'0') between '0000' and '0017' )
+        <!-- SAP_BASIS 753 753 - SAPK-75317INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and lpad(SP,4,'0') between '0000' and '0015' )
+        <!-- SAP_BASIS 754 754 - SAPK-75415INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and lpad(SP,4,'0') between '0000' and '0013' )
+        <!-- SAP_BASIS 755 755 - SAPK-75513INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and lpad(SP,4,'0') between '0000' and '0011' )
+        <!-- SAP_BASIS 756 756 - SAPK-75611INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and lpad(SP,4,'0') between '0000' and '0008' )
+        <!-- SAP_BASIS 757 757 - SAPK-75708INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and lpad(SP,4,'0') between '0000' and '0006' )
+        <!-- SAP_BASIS 758 SAPK-75802 - SAPK-75806INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and lpad(SP,4,'0') between '0000' and '0002' )
+        <!-- SAP_BASIS 816 816 - SAPK-81602INSAPBASIS -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  
+  <!-- IGS -->
+  <!-- [p2-CVSS 8.2] BC-FES-IGS 0003809953 - [CVE-2026-120008] Memory Corruption Vulnerability in SAP NetWeaver (Internet Graphics Service) (Version 9) -->
+  <!-- Note: Download and install instructions in SAP Note 3843543 -->
+  <configstore name="igsmanifest.mf">
+    <checkitem desc="[p2-CVSS 8.2] [CVE-2026-120008] BC-FES-IGS - IGS patch required for SNote 3809953v9 (Release 7.20)" id="0003809953_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0034')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0034')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT like 'igs release: 720%'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT like 'igs release: 720%'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 8.2] [CVE-2026-120008] BC-FES-IGS - IGS patch required for SNote 3809953v9 (Release 7.53)" id="0003809953_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0021')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0021')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 753'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 753'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 8.2] [CVE-2026-120008] BC-FES-IGS - IGS patch required for SNote 3809953v9 (Release 7.54)" id="0003809953_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0009')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0009')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 754'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 754'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 8.2] [CVE-2026-120008] BC-FES-IGS - IGS patch required for SNote 3809953v9 (Release 7.81)" id="0003809953_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0009')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0009')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 781'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 781'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 8.2] [CVE-2026-120008] BC-FES-IGS - IGS patch required for SNote 3809953v9 (Release 9.16)" id="0003809953_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0003')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0003')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 916'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 916'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+  </configstore>
+
+ <!-- IGS -->
+  <!-- [p2-CVSS 7.5] BC-FES-IGS 0003809934 - [CVE-2026-109807, CVE-2026-109806] Multiple Vulnerabilities in SAP NetWeaver (Internet Graphics Service) (Version 8) -->
+  <configstore name="igsmanifest.mf">
+    <!-- IGS 7.20EXT and 7.20_EX2 - both covered by wildcard 'igs release: 720%' -->
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-109807, CVE-2026-109806] BC-FES-IGS - IGS patch required for SNote 3809934v8 (Release 7.20)" id="0003809934_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0034')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0034')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT like 'igs release: 720%'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT like 'igs release: 720%'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-109807, CVE-2026-109806] BC-FES-IGS - IGS patch required for SNote 3809934v8 (Release 7.53)" id="0003809934_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0021')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0021')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 753'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 753'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-109807, CVE-2026-109806] BC-FES-IGS - IGS patch required for SNote 3809934v8 (Release 7.54)" id="0003809934_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0009')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0009')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 754'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 754'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-109807, CVE-2026-109806] BC-FES-IGS - IGS patch required for SNote 3809934v8 (Release 7.81)" id="0003809934_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0009')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0009')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 781'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 781'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-109807, CVE-2026-109806] BC-FES-IGS - IGS patch required for SNote 3809934v8 (Release 9.16)" id="0003809934_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0003')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0003')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 916'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 916'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+  </configstore>
+  
+  <!-- [p2-CVSS 7.4] BC-CCM-MON 0003850592 - [CVE-2026-135833] Missing Authorization Check in SAP NetWeaver AS ABAP (CCMS Monitoring) (Version 11) -->
+  <configstore name="ABAP_NOTES">
+    <checkitem desc="[p2-CVSS 7.4] [CVE-2026-135833] BC-CCM-MON - Note 0003850592 exists" id="0003850592" operator="check_note">
+      <compliant>NOTE = '0003850592' and PRSTATUS = 'E'</compliant>
+      <noncompliant/>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p2-CVSS 7.4] [CVE-2026-135833] BC-CCM-MON - Note 0003850592 missing and solution with SP available" id="0003850592" not_found="ignore" operator="check_note:0003850592">
+      <compliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and not( (lpad(SP,4,'0'))  &lt; '0040' )   )
+        <!-- SAP_BASIS 731 SAPKB73140 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and not( (lpad(SP,4,'0'))  &lt; '0037' )   )
+        <!-- SAP_BASIS 740 SAPKB74037 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and not( (lpad(SP,4,'0'))  &lt; '0038' )   )
+        <!-- SAP_BASIS 750 SAPK-75038INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and not( (lpad(SP,4,'0'))  &lt; '0020' )   )
+        <!-- SAP_BASIS 752 SAPK-75220INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and not( (lpad(SP,4,'0'))  &lt; '0018' )   )
+        <!-- SAP_BASIS 753 SAPK-75318INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and not( (lpad(SP,4,'0'))  &lt; '0016' )   )
+        <!-- SAP_BASIS 754 SAPK-75416INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and not( (lpad(SP,4,'0'))  &lt; '0014' )   )
+        <!-- SAP_BASIS 755 SAPK-75514INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and not( (lpad(SP,4,'0'))  &lt; '0012' )   )
+        <!-- SAP_BASIS 756 SAPK-75612INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and not( (lpad(SP,4,'0'))  &lt; '0010' )   )
+        <!-- SAP_BASIS 757 SAPK-75710INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and not( (lpad(SP,4,'0'))  &lt; '0008' )   )
+        <!-- SAP_BASIS 758 SAPK-75808INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and not( (lpad(SP,4,'0'))  &lt; '0004' )   )
+        <!-- SAP_BASIS 816 SAPK-81604INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '920' and not( (lpad(SP,4,'0'))  &lt; '0008' )   )
+        <!-- SAP_BASIS 920 SAPK-92008INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '921' and not( (lpad(SP,4,'0'))  &lt; '0005' )   )
+        <!-- SAP_BASIS 921 SAPK-92105INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '922' and not( (lpad(SP,4,'0'))  &lt; '0002' )   )
+        <!-- SAP_BASIS 922 SAPK-92202INSAPBASIS -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and (lpad(SP,4,'0'))  &lt; '0040' )
+        <!-- SAP_BASIS 731 SAPKB73140 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and (lpad(SP,4,'0'))  &lt; '0037' )
+        <!-- SAP_BASIS 740 SAPKB74037 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and (lpad(SP,4,'0'))  &lt; '0038' )
+        <!-- SAP_BASIS 750 SAPK-75038INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and (lpad(SP,4,'0'))  &lt; '0020' )
+        <!-- SAP_BASIS 752 SAPK-75220INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and (lpad(SP,4,'0'))  &lt; '0018' )
+        <!-- SAP_BASIS 753 SAPK-75318INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and (lpad(SP,4,'0'))  &lt; '0016' )
+        <!-- SAP_BASIS 754 SAPK-75416INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and (lpad(SP,4,'0'))  &lt; '0014' )
+        <!-- SAP_BASIS 755 SAPK-75514INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and (lpad(SP,4,'0'))  &lt; '0012' )
+        <!-- SAP_BASIS 756 SAPK-75612INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and (lpad(SP,4,'0'))  &lt; '0010' )
+        <!-- SAP_BASIS 757 SAPK-75710INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and (lpad(SP,4,'0'))  &lt; '0008' )
+        <!-- SAP_BASIS 758 SAPK-75808INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and (lpad(SP,4,'0'))  &lt; '0004' )
+        <!-- SAP_BASIS 816 SAPK-81604INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '920' and (lpad(SP,4,'0'))  &lt; '0008' )
+        <!-- SAP_BASIS 920 SAPK-92008INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '921' and (lpad(SP,4,'0'))  &lt; '0005' )
+        <!-- SAP_BASIS 921 SAPK-92105INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '922' and (lpad(SP,4,'0'))  &lt; '0002' )
+        <!-- SAP_BASIS 922 SAPK-92202INSAPBASIS -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p2-CVSS 7.4] [CVE-2026-135833] BC-CCM-MON - Note 0003850592 missing and applicable using Correction Instruction" id="0003850592" not_found="ignore" operator="check_note:0003850592">
+      <compliant/>
+      <noncompliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '700' and lpad(SP,4,'0') between '0004' and '9999' )
+        <!-- SAP_BASIS 700 SAPKB70004 - ALL SUPP. PACKAGES (CI only; no SP fix available) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '701' and lpad(SP,4,'0') between '0000' and '9999' )
+        <!-- SAP_BASIS 701 ALL SUPP. PACKAGES (CI only; no SP fix available) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '702' and lpad(SP,4,'0') between '0001' and '9999' )
+        <!-- SAP_BASIS 702 SAPKB70201 - ALL SUPP. PACKAGES (CI only; no SP fix available) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and lpad(SP,4,'0') between '0001' and '0038' )
+        <!-- SAP_BASIS 731 SAPKB73101 - SAPKB73138 (SP39 not covered; fix is SP40) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and lpad(SP,4,'0') between '0000' and '0035' )
+        <!-- SAP_BASIS 740 740 - SAPKB74035 (SP36 not covered; fix is SP37) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and lpad(SP,4,'0') between '0000' and '0037' )
+        <!-- SAP_BASIS 750 750 - SAPK-75037INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '751' and lpad(SP,4,'0') between '0000' and '0020' )
+        <!-- SAP_BASIS 751 751 - SAPK-75120INSAPBASIS (Note Only; CI covers up to SP020) -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and lpad(SP,4,'0') between '0000' and '0019' )
+        <!-- SAP_BASIS 752 752 - SAPK-75219INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and lpad(SP,4,'0') between '0000' and '0017' )
+        <!-- SAP_BASIS 753 753 - SAPK-75317INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and lpad(SP,4,'0') between '0000' and '0015' )
+        <!-- SAP_BASIS 754 754 - SAPK-75415INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and lpad(SP,4,'0') between '0000' and '0013' )
+        <!-- SAP_BASIS 755 755 - SAPK-75513INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and lpad(SP,4,'0') between '0000' and '0011' )
+        <!-- SAP_BASIS 756 756 - SAPK-75611INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and lpad(SP,4,'0') between '0000' and '0009' )
+        <!-- SAP_BASIS 757 757 - SAPK-75709INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and lpad(SP,4,'0') between '0000' and '0007' )
+        <!-- SAP_BASIS 758 758 - SAPK-75807INSAPBASIS -->
+       or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and lpad(SP,4,'0') between '0000' and '0003' )
+        <!-- SAP_BASIS 816 816 - SAPK-81603INSAPBASIS -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- AS ABAP Kernel -->
+  <!-- [p2-CVSS 7.5] BC-SEC-CRYPTOLIB 0003769768 - [Multiple CVEs] Multiple Vulnerabilities in SAP NetWeaver (CommonCryptoLib) - CCL 8.6.6 (Version 9) -->
+  <!-- Sibling notes: 3859176 (SQL Anywhere), 3859202 (SAP IQ), 3859058 (HANA/HANA Cloud) - same CVEs, different products. Not in policy: SQL Anywhere, IQ. -->
+  <configstore name="SAP_KERNEL">
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1612'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1612'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE like '722%'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE like '722%'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1625'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1625'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0718'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0718'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0915'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0915'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0424'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0424'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0244'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0244'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '804_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '804_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0120'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0120'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0020'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0020'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Kernel patch required for SNote 3769768v9" id="0003769768_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0008'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0008'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - WebDispatcher patch required for SNote 3769768v9" id="0003769768_w" not_found="ignore" system_attributes="SYSTEM_TYPE:WEBDISP">
+      <compliant>(
+      ( COMPONENT = 'WEBDISP' and VERSION like '7.22%' and LPAD(SP,4,'0') &gt;= '1612' )
+        <!-- WEBDISP 7.22_EXT SP1612 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.53' and LPAD(SP,4,'0') &gt;= '1625' )
+        <!-- WEBDISP 7.53 SP1625 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.54' and LPAD(SP,4,'0') &gt;= '0718' )
+        <!-- WEBDISP 7.54 SP718 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.77' and LPAD(SP,4,'0') &gt;= '0915' )
+        <!-- WEBDISP 7.77 SP915 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.93' and LPAD(SP,4,'0') &gt;= '0424' )
+        <!-- WEBDISP 7.93 SP424 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '9.16' and LPAD(SP,4,'0') &gt;= '0120' )
+        <!-- WEBDISP 9.16 SP120 -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'WEBDISP' and VERSION like '7.22%' and LPAD(SP,4,'0') &lt; '1612' )
+        <!-- WEBDISP 7.22_EXT SP1612 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.53' and LPAD(SP,4,'0') &lt; '1625' )
+        <!-- WEBDISP 7.53 SP1625 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.54' and LPAD(SP,4,'0') &lt; '0718' )
+        <!-- WEBDISP 7.54 SP718 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.77' and LPAD(SP,4,'0') &lt; '0915' )
+        <!-- WEBDISP 7.77 SP915 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.93' and LPAD(SP,4,'0') &lt; '0424' )
+        <!-- WEBDISP 7.93 SP424 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '9.16' and LPAD(SP,4,'0') &lt; '0120' )
+        <!-- WEBDISP 9.16 SP120 -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL" system_type="CS">
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - Content Server patch required for SNote 3769768v9" id="0003769768_cs" not_found="ignore">
+      <compliant>(
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.53' and LPAD(SP,4,'0') &gt;= '1625' )
+        <!-- CONTSERV 7.53 SP1625 -->
+        or
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.54' and LPAD(SP,4,'0') &gt;= '0718' )
+        <!-- CONTSERV 7.54 SP718 -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.53' and LPAD(SP,4,'0') &lt; '1625' )
+        <!-- CONTSERV 7.53 SP1625 -->
+        or
+      ( COMPONENT = 'CONTSERV' and VERSION = '7.54' and LPAD(SP,4,'0') &lt; '0718' )
+        <!-- CONTSERV 7.54 SP718 -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- CommonCryptoLib (CCL) -->
+  <configstore name="CRYPTOLIB" sci_id="S00053">
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] BC-SEC-CRYPTOLIB - CommonCryptoLib version check for SNote 3769768v9" id="0003769768_ccl" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'CCL' and VALUE like_regexpr '^(8\.6\.[5-9]|8\.6\.\d{2,}|8\.[7-9]\.\d+|8\.\d{2,}\.\d+)[ ].*'</compliant>
+      <noncompliant>NAME = 'CCL' and not VALUE like_regexpr '^(8\.6\.[5-9]|8\.6\.\d{2,}|8\.[7-9]\.\d+|8\.\d{2,}\.\d+)[ ].*'</noncompliant>
+    </checkitem>
+  </configstore>
+  
+  <!-- [p2-CVSS 7.5] BC-CST-GW 0003809047 - [CVE-2026-120162] Information Disclosure Vulnerability in SAP Gateway (Version 6) -->
+  <configstore name="SAP_KERNEL">
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1612'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1612'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE like '722%'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE like '722%'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1625'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1625'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0718'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0718'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0915'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0915'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0425'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0425'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0244'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0244'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '804_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '804_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0120'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0120'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0021'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0021'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120162] BC-CST-GW - Kernel patch required for SNote 3809047v6" id="0003809047_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0008'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0008'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+  </configstore>
+  
+  <!-- [p2-CVSS 7.5] BC-CST-MS 0003830809 - [CVE-2026-120179] Information Disclosure Vulnerability in SAP NetWeaver (Message Server) (Version 6) -->
+  <!-- Note: MANUAL ACTIVITY NOTE. Fix via kernel patch in SAP Note 3831106 (released 2026-10-28). -->
+  <configstore name="SAP_KERNEL">
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1612'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1612'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE like '722%'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE like '722%'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1627'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1627'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0720'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0720'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0915'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0915'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0427'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0427'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0244'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0244'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '804_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '804_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0121'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0121'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0022'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0022'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - Kernel patch required for SNote 3830809v6" id="0003830809_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0010'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0010'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+  </configstore>
+  <configstore name="ABAP_INSTANCE_PAHI">
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - ms/monitor_http=1 re-enables vulnerable Message Server HTTP resource (SNote 3830809v6)" id="0003830809_p1" not_found="ignore">
+      <compliant>NAME = 'ms/monitor_http' and not (VALUE = '1')</compliant>
+      <noncompliant>NAME = 'ms/monitor_http' and VALUE = '1'</noncompliant>
+    </checkitem>
+  </configstore>
+  
+ <configstore name="ABAP_INSTANCE_PAHI">
+  <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120179] BC-CST-MS - ms/monitor=1 bypasses Message Server HTTP monitoring fix (SNote 3830809v6)" id="0003830809_p2" not_found="ignore">
+    <compliant>NAME = 'ms/monitor' and not (VALUE = '1')</compliant>
+    <noncompliant>NAME = 'ms/monitor' and VALUE = '1'</noncompliant>
+  </checkitem>
+</configstore>
+ 
+  <!-- SAP WebDispatcher / Kernel -->
+  <!-- [p2-CVSS 7.5] BC-CST-DP 0003805394 - [CVE-2026-120174] Parsing/Deserialization Vulnerability in SAP Extended Passport (EPP) Processing (Version 4) -->
+  <!-- Note: EPP composite message length mismatch → heap buffer overflow → DoS (A only). XSA affected; XSC NOT affected. -->
+  <configstore name="SAP_KERNEL">
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1612'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1612'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE like '722%'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE like '722%'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '1626'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '1626'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '753_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0719'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0719'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '754_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0915'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0915'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0426'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0426'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0120'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0120'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0021'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0021'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '920_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - Kernel patch required for SNote 3805394v4" id="0003805394_k" not_found="ignore" system_attributes="SYSTEM_TYPE:ABAP">
+      <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0009'</compliant>
+      <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0009'</noncompliant>
+      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+        <joincompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joincompliant>
+        <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '921_REL'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+  </configstore>
+  
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - WebDispatcher patch required for SNote 3805394v4" id="0003805394_w" not_found="ignore" system_attributes="SYSTEM_TYPE:WEBDISP">
+      <compliant>(
+      ( COMPONENT = 'WEBDISP' and VERSION like '7.22%' and LPAD(SP,4,'0') &gt;= '1612' )
+        <!-- WEBDISP 7.22_EXT SP1612 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.53' and LPAD(SP,4,'0') &gt;= '1627' )
+        <!-- WEBDISP 7.53 SP1627 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.54' and LPAD(SP,4,'0') &gt;= '0720' )
+        <!-- WEBDISP 7.54 SP720 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.77' and LPAD(SP,4,'0') &gt;= '0915' )
+        <!-- WEBDISP 7.77 SP915 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.93' and LPAD(SP,4,'0') &gt;= '0426' )
+        <!-- WEBDISP 7.93 SP426 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '9.16' and LPAD(SP,4,'0') &gt;= '0120' )
+        <!-- WEBDISP 9.16 SP120 -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'WEBDISP' and VERSION like '7.22%' and LPAD(SP,4,'0') &lt; '1612' )
+        <!-- WEBDISP 7.22_EXT SP1612 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.53' and LPAD(SP,4,'0') &lt; '1627' )
+        <!-- WEBDISP 7.53 SP1627 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.54' and LPAD(SP,4,'0') &lt; '0720' )
+        <!-- WEBDISP 7.54 SP720 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.77' and LPAD(SP,4,'0') &lt; '0915' )
+        <!-- WEBDISP 7.77 SP915 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '7.93' and LPAD(SP,4,'0') &lt; '0426' )
+        <!-- WEBDISP 7.93 SP426 -->
+        or
+      ( COMPONENT = 'WEBDISP' and VERSION = '9.16' and LPAD(SP,4,'0') &lt; '0120' )
+        <!-- WEBDISP 9.16 SP120 -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  
+  
+  <!-- PRIO MEDIUM -->
+  <!-- ABAP -->
+  <!-- [p3-CVSS 6.5] PA-ESS-XX-WDA 0003847729 - [CVE-2026-135835] Multiple Vulnerabilities in SAP HCM (EA-HRRXX) (Version 9) -->
+  <configstore name="ABAP_NOTES">
+    <checkitem desc="[p3-CVSS 6.5] [CVE-2026-135835] PA-ESS-XX-WDA - Note 0003847729 exists" id="0003847729" operator="check_note">
+      <compliant>NOTE = '0003847729' and PRSTATUS = 'E'</compliant>
+      <noncompliant/>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p3-CVSS 6.5] [CVE-2026-135835] PA-ESS-XX-WDA - Note 0003847729 missing and applicable using Correction Instruction" id="0003847729" operator="check_note:0003847729">
+      <compliant/>
+      <noncompliant>(
+      ( COMPONENT = 'EA-HRRXX' and VERSION = '607' and lpad(SP,4,'0') between '0103' and '9999' )
+        <!-- EA-HRRXX 607 SAPK-607A3INEAHRRXX - ALL SUPP. PACKAGES -->
+         or
+      ( COMPONENT = 'EA-HRRXX' and VERSION = '608' and lpad(SP,4,'0') between '0080' and '9999' )
+        <!-- EA-HRRXX 608 SAPK-60880INEAHRRXX - ALL SUPP. PACKAGES -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- ABAP -->
+  <!-- [p3-CVSS 6.1] CA-DMS-OP 0003678417 - [CVE-2026-0505] Multiple vulnerabilities in BSP Applications of SAP Document Management System (Version 18) -->
+  <configstore name="ABAP_NOTES">
+    <checkitem desc="[p3-CVSS 6.1] [CVE-2026-0505] CA-DMS-OP - Note 0003678417 exists" id="0003678417" operator="check_note">
+      <compliant>NOTE = '0003678417' and PRSTATUS = 'E'</compliant>
+      <noncompliant/>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p3-CVSS 6.1] [CVE-2026-0505] CA-DMS-OP - Note 0003678417 missing and solution with SP available" id="0003678417" operator="check_note:0003678417">
+      <compliant>(
+      ( COMPONENT = 'S4CORE' and VERSION = '102' and not( (lpad(SP,4,'0'))  &lt; '0018' )   )
+        <!-- S4CORE 102 SAPK-10218INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '103' and not( (lpad(SP,4,'0'))  &lt; '0016' )   )
+        <!-- S4CORE 103 SAPK-10316INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '104' and not( (lpad(SP,4,'0'))  &lt; '0014' )   )
+        <!-- S4CORE 104 SAPK-10414INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '105' and not( (lpad(SP,4,'0'))  &lt; '0012' )   )
+        <!-- S4CORE 105 SAPK-10512INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '106' and not( (lpad(SP,4,'0'))  &lt; '0010' )   )
+        <!-- S4CORE 106 SAPK-10610INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '107' and not( (lpad(SP,4,'0'))  &lt; '0007' )   )
+        <!-- S4CORE 107 SAPK-10707INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '108' and not( (lpad(SP,4,'0'))  &lt; '0005' )   )
+        <!-- S4CORE 108 SAPK-10805INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '109' and not( (lpad(SP,4,'0'))  &lt; '0001' )   )
+        <!-- S4CORE 109 SAPK-10901INS4CORE -->
+          or
+      ( COMPONENT = 'EA-APPL' and VERSION = '606' and not( (lpad(SP,4,'0'))  &lt; '0037' )   )
+        <!-- EA-APPL 606 SAPK-60637INEAAPPL -->
+          or
+      ( COMPONENT = 'EA-APPL' and VERSION = '617' and not( (lpad(SP,4,'0'))  &lt; '0032' )   )
+        <!-- EA-APPL 617 SAPK-61732INEAAPPL -->
+          or
+      ( COMPONENT = 'SAP_APPL' and VERSION = '618' and not( (lpad(SP,4,'0'))  &lt; '0026' )   )
+        <!-- SAP_APPL 618 SAPK-61826INSAPAPPL -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'S4CORE' and VERSION = '102' and (lpad(SP,4,'0'))  &lt; '0018' )
+        <!-- S4CORE 102 SAPK-10218INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '103' and (lpad(SP,4,'0'))  &lt; '0016' )
+        <!-- S4CORE 103 SAPK-10316INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '104' and (lpad(SP,4,'0'))  &lt; '0014' )
+        <!-- S4CORE 104 SAPK-10414INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '105' and (lpad(SP,4,'0'))  &lt; '0012' )
+        <!-- S4CORE 105 SAPK-10512INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '106' and (lpad(SP,4,'0'))  &lt; '0010' )
+        <!-- S4CORE 106 SAPK-10610INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '107' and (lpad(SP,4,'0'))  &lt; '0007' )
+        <!-- S4CORE 107 SAPK-10707INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '108' and (lpad(SP,4,'0'))  &lt; '0005' )
+        <!-- S4CORE 108 SAPK-10805INS4CORE -->
+          or
+      ( COMPONENT = 'S4CORE' and VERSION = '109' and (lpad(SP,4,'0'))  &lt; '0001' )
+        <!-- S4CORE 109 SAPK-10901INS4CORE -->
+          or
+      ( COMPONENT = 'EA-APPL' and VERSION = '606' and (lpad(SP,4,'0'))  &lt; '0037' )
+        <!-- EA-APPL 606 SAPK-60637INEAAPPL -->
+          or
+      ( COMPONENT = 'EA-APPL' and VERSION = '617' and (lpad(SP,4,'0'))  &lt; '0032' )
+        <!-- EA-APPL 617 SAPK-61732INEAAPPL -->
+          or
+      ( COMPONENT = 'SAP_APPL' and VERSION = '618' and (lpad(SP,4,'0'))  &lt; '0026' )
+        <!-- SAP_APPL 618 SAPK-61826INSAPAPPL -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p3-CVSS 6.1] [CVE-2026-0505] CA-DMS-OP - Note 0003678417 missing and applicable using Correction Instruction" id="0003678417" operator="check_note:0003678417">
+      <compliant/>
+      <noncompliant>(
+      ( COMPONENT = 'SAP_APPL' and VERSION = '618' and lpad(SP,4,'0') between '0000' and '0025' )
+        <!-- SAP_APPL 618 618 - SAPK-61825INSAPAPPL  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '102' and lpad(SP,4,'0') between '0000' and '0017' )
+        <!-- S4CORE 102 102 - SAPK-10217INS4CORE  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '103' and lpad(SP,4,'0') between '0000' and '0015' )
+        <!-- S4CORE 103 103 - SAPK-10315INS4CORE  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '104' and lpad(SP,4,'0') between '0000' and '0013' )
+        <!-- S4CORE 104 104 - SAPK-10413INS4CORE  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '105' and lpad(SP,4,'0') between '0000' and '0011' )
+        <!-- S4CORE 105 105 - SAPK-10511INS4CORE  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '106' and lpad(SP,4,'0') between '0000' and '0009' )
+        <!-- S4CORE 106 106 - SAPK-10609INS4CORE  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '107' and lpad(SP,4,'0') between '0000' and '0006' )
+        <!-- S4CORE 107 107 - SAPK-10707INS4CORE  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '108' and lpad(SP,4,'0') between '0000' and '0004' )
+        <!-- S4CORE 108 108 - SAPK-10805INS4CORE  -->
+         or
+      ( COMPONENT = 'S4CORE' and VERSION = '109' and lpad(SP,4,'0') = '0000'  )
+        <!-- S4CORE 109 109 - SAPK-10901INS4CORE  -->
+         or
+      ( COMPONENT = 'EA-APPL' and VERSION = '600' and lpad(SP,4,'0') &gt;= '0005' )
+        <!-- EA-APPL 600 SAPKGPAD05 - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'EA-APPL' and VERSION = '602' and lpad(SP,4,'0') &gt;= '0000' )
+        <!-- EA-APPL 602 602 - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'EA-APPL' and VERSION = '603' and lpad(SP,4,'0') &gt;= '0000' )
+        <!-- EA-APPL 603 603 - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'EA-APPL' and VERSION = '604' and lpad(SP,4,'0') &gt;= '0001' )
+        <!-- EA-APPL 604 SAPK-60401INEAAPPL - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'EA-APPL' and VERSION = '605' and lpad(SP,4,'0') &gt;= '0003' )
+        <!-- EA-APPL 605 SAPK-60503INEAAPPL - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'EA-APPL' and VERSION = '606' and lpad(SP,4,'0') between '0001' and '0036' )
+        <!-- EA-APPL 606 SAPK-60601INEAAPPL - SAPK-60636INEAAPPL  -->
+         or
+      ( COMPONENT = 'EA-APPL' and VERSION = '617' and lpad(SP,4,'0') between '0001' and '0031' )
+        <!-- EA-APPL 617 SAPK-61701INEAAPPL - SAPK-61731INEAAPPL  -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- ABAP -->
+  <!-- [p3-CVSS 4.3] PA-ESS-XX-WDA 0003840427 - [CVE-2026-135830] Multiple Vulnerabilities in SAP HCM Employee Profile (EA-HRGXX) (Version 5) -->
+  <configstore name="ABAP_NOTES">
+    <checkitem desc="[p3-CVSS 4.3] [CVE-2026-135830] PA-ESS-XX-WDA - Note 0003840427 exists" id="0003840427" operator="check_note">
+      <compliant>NOTE = '0003840427' and PRSTATUS = 'E'</compliant>
+      <noncompliant/>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p3-CVSS 4.3] [CVE-2026-135830] PA-ESS-XX-WDA - Note 0003840427 missing and applicable using Correction Instruction" id="0003840427" operator="check_note:0003840427">
+      <compliant/>
+      <noncompliant>(
+      ( COMPONENT = 'EA-HRGXX' and VERSION = '607' and lpad(SP,4,'0') between '0103' and '9999' )
+        <!-- EA-HRGXX 607 SAPK-607A3INEAHRGXX - ALL SUPP. PACKAGES -->
+         or
+      ( COMPONENT = 'EA-HRGXX' and VERSION = '608' and lpad(SP,4,'0') between '0080' and '9999' )
+        <!-- EA-HRGXX 608 SAPK-60880INEAHRGXX - ALL SUPP. PACKAGES -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- ABAP -->
+  <!-- [p3-CVSS 4.3] BC-XI-IS-WKB 0003794344 - [CVE-2026-120165] Missing Authorization Check in SAP NetWeaver Process Integration (ABAP XI Integration Engine) (Version 4) -->
+  <configstore name="ABAP_NOTES">
+    <checkitem desc="[p3-CVSS 4.3] [CVE-2026-120165] BC-XI-IS-WKB - Note 0003794344 exists" id="0003794344" operator="check_note">
+      <compliant>NOTE = '0003794344' and PRSTATUS = 'E'</compliant>
+      <noncompliant/>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p3-CVSS 4.3] [CVE-2026-120165] BC-XI-IS-WKB - Note 0003794344 missing and solution with SP available" id="0003794344" operator="check_note:0003794344">
+      <compliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and not( (lpad(SP,4,'0'))  &lt; '0040' )   )
+        <!-- SAP_BASIS 731 SAPKB73140 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and not( (lpad(SP,4,'0'))  &lt; '0037' )   )
+        <!-- SAP_BASIS 740 SAPKB74037 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and not( (lpad(SP,4,'0'))  &lt; '0038' )   )
+        <!-- SAP_BASIS 750 SAPK-75038INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and not( (lpad(SP,4,'0'))  &lt; '0019' )   )
+        <!-- SAP_BASIS 752 SAPK-75219INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and not( (lpad(SP,4,'0'))  &lt; '0017' )   )
+        <!-- SAP_BASIS 753 SAPK-75317INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and not( (lpad(SP,4,'0'))  &lt; '0015' )   )
+        <!-- SAP_BASIS 754 SAPK-75415INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and not( (lpad(SP,4,'0'))  &lt; '0013' )   )
+        <!-- SAP_BASIS 755 SAPK-75513INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and not( (lpad(SP,4,'0'))  &lt; '0011' )   )
+        <!-- SAP_BASIS 756 SAPK-75611INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and not( (lpad(SP,4,'0'))  &lt; '0009' )   )
+        <!-- SAP_BASIS 757 SAPK-75709INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and not( (lpad(SP,4,'0'))  &lt; '0007' )   )
+        <!-- SAP_BASIS 758 SAPK-75807INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and not( (lpad(SP,4,'0'))  &lt; '0003' )   )
+        <!-- SAP_BASIS 816 SAPK-81603INSAPBASIS -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and (lpad(SP,4,'0'))  &lt; '0040' )
+        <!-- SAP_BASIS 731 SAPKB73140 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and (lpad(SP,4,'0'))  &lt; '0037' )
+        <!-- SAP_BASIS 740 SAPKB74037 -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and (lpad(SP,4,'0'))  &lt; '0038' )
+        <!-- SAP_BASIS 750 SAPK-75038INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and (lpad(SP,4,'0'))  &lt; '0019' )
+        <!-- SAP_BASIS 752 SAPK-75219INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and (lpad(SP,4,'0'))  &lt; '0017' )
+        <!-- SAP_BASIS 753 SAPK-75317INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and (lpad(SP,4,'0'))  &lt; '0015' )
+        <!-- SAP_BASIS 754 SAPK-75415INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and (lpad(SP,4,'0'))  &lt; '0013' )
+        <!-- SAP_BASIS 755 SAPK-75513INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and (lpad(SP,4,'0'))  &lt; '0011' )
+        <!-- SAP_BASIS 756 SAPK-75611INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and (lpad(SP,4,'0'))  &lt; '0009' )
+        <!-- SAP_BASIS 757 SAPK-75709INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and (lpad(SP,4,'0'))  &lt; '0007' )
+        <!-- SAP_BASIS 758 SAPK-75807INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and (lpad(SP,4,'0'))  &lt; '0003' )
+        <!-- SAP_BASIS 816 SAPK-81603INSAPBASIS -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p3-CVSS 4.3] [CVE-2026-120165] BC-XI-IS-WKB - Note 0003794344 missing and applicable using Correction Instruction" id="0003794344" operator="check_note:0003794344">
+      <compliant/>
+      <noncompliant>(
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '700' and lpad(SP,4,'0') between '0004' and '9999' )
+        <!-- SAP_BASIS 700 SAPKB70004 - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '701' and lpad(SP,4,'0') between '0000' and '9999' )
+        <!-- SAP_BASIS 701 701 - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '702' and lpad(SP,4,'0') between '0001' and '9999' )
+        <!-- SAP_BASIS 702 SAPKB70201 - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '731' and lpad(SP,4,'0') between '0007' and '0039' )
+        <!-- SAP_BASIS 731 SAPKB73107 - SAPKB73139  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '740' and lpad(SP,4,'0') between '0003' and '0036' )
+        <!-- SAP_BASIS 740 SAPKB74003 - SAPKB74036  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '750' and lpad(SP,4,'0') between '0000' and '0037' )
+        <!-- SAP_BASIS 750 750 - SAPK-75037INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '751' and lpad(SP,4,'0') between '0000' and '9999' )
+        <!-- SAP_BASIS 751 751 - ALL SUPP. PACKAGES  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '752' and lpad(SP,4,'0') between '0000' and '0018' )
+        <!-- SAP_BASIS 752 752 - SAPK-75218INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '753' and lpad(SP,4,'0') between '0000' and '0016' )
+        <!-- SAP_BASIS 753 753 - SAPK-75316INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '754' and lpad(SP,4,'0') between '0000' and '0014' )
+        <!-- SAP_BASIS 754 754 - SAPK-75414INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '755' and lpad(SP,4,'0') between '0000' and '0012' )
+        <!-- SAP_BASIS 755 755 - SAPK-75512INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '756' and lpad(SP,4,'0') between '0000' and '0010' )
+        <!-- SAP_BASIS 756 756 - SAPK-75610INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '757' and lpad(SP,4,'0') between '0000' and '0008' )
+        <!-- SAP_BASIS 757 757 - SAPK-75708INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '758' and lpad(SP,4,'0') between '0000' and '0006' )
+        <!-- SAP_BASIS 758 758 - SAPK-75806INSAPBASIS  -->
+         or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '816' and lpad(SP,4,'0') between '0000' and '0002' )
+        <!-- SAP_BASIS 816 816 - SAPK-81602INSAPBASIS  -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  
+  <!-- IGS -->
+  <!-- [p3-CVSS 5.9] BC-FES-IGS 0003802248 - [Multiple CVEs] Multiple Vulnerabilities in SAP NetWeaver (IGS) (Version 4) -->
+  <configstore name="igsmanifest.mf">
+    <!-- IGS 7.20_EXT and 7.20_EX2 - both covered by wildcard 'igs release: 720%' -->
+    <checkitem desc="[p3-CVSS 5.9] [Multiple CVEs] BC-FES-IGS - IGS patch required for SNote 3802248v4 (Release 7.20)" id="0003802248_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0035')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0035')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT like 'igs release: 720%'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT like 'igs release: 720%'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p3-CVSS 5.9] [Multiple CVEs] BC-FES-IGS - IGS patch required for SNote 3802248v4 (Release 7.53)" id="0003802248_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0022')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0022')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 753'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 753'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p3-CVSS 5.9] [Multiple CVEs] BC-FES-IGS - IGS patch required for SNote 3802248v4 (Release 7.54)" id="0003802248_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0010')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0010')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 754'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 754'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p3-CVSS 5.9] [Multiple CVEs] BC-FES-IGS - IGS patch required for SNote 3802248v4 (Release 7.81)" id="0003802248_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0010')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0010')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 781'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 781'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+    <checkitem desc="[p3-CVSS 5.9] [Multiple CVEs] BC-FES-IGS - IGS patch required for SNote 3802248v4 (Release 9.16)" id="0003802248_igs" not_found="ignore">
+      <compliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &gt;= '0004')</compliant>
+      <noncompliant>LINE like '%' and (TEXT like 'igs patch number:%' and (lpad(SUBSTRING(TEXT,19,4),4,'0')) &lt; '0004')</noncompliant>
+      <joinstore name="igsmanifest.mf" no_data_found="Yes">
+        <joincompliant>LINE like '%' and TEXT = 'igs release: 916'</joincompliant>
+        <joinnoncompliant>LINE like '%' and TEXT = 'igs release: 916'</joinnoncompliant>
+      </joinstore>
+    </checkitem>
+  </configstore>
+  
+  
+  <!-- PRIO LOW -->
+  <!-- ABAP -->
+  <!-- [p4-CVSS 4.3] CA-MDG-CMP-BP 0003673181 - [CVE-2026-44750] Missing Authorization check in SAP MDG (Review Match Groups Application) (CARRY-FORWARD with SAP_ABA 816 CI fix) (Version 10) -->
+  <configstore name="ABAP_NOTES">
+    <checkitem desc="[p4-CVSS 4.3] [CVE-2026-44750] CA-MDG-CMP-BP - Note 0003673181 exists" id="0003673181" operator="check_note">
+      <compliant>NOTE = '0003673181' and PRSTATUS = 'E'</compliant>
+      <noncompliant/>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p4-CVSS 4.3] [CVE-2026-44750] CA-MDG-CMP-BP - Note 0003673181 missing and solution with SP available" id="0003673181" operator="check_note:0003673181">
+      <compliant>(
+      ( COMPONENT = 'S4CORE' and VERSION = '108' and not( (lpad(SP,4,'0'))  &lt; '0005' )   )
+        <!-- S4CORE 108 SAPK-10805INS4CORE -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '916' and not( (lpad(SP,4,'0'))  &lt; '0010' )   )
+        <!-- SAP_BASIS 916 SAPK-91610INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '917' and not( (lpad(SP,4,'0'))  &lt; '0003' )   )
+        <!-- SAP_BASIS 917 SAPK-91703INSAPBASIS -->
+     )
+      </compliant>
+      <noncompliant>(
+      ( COMPONENT = 'S4CORE' and VERSION = '108' and (lpad(SP,4,'0'))  &lt; '0005' )
+        <!-- S4CORE 108 SAPK-10805INS4CORE -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '916' and (lpad(SP,4,'0'))  &lt; '0010' )
+        <!-- SAP_BASIS 916 SAPK-91610INSAPBASIS -->
+          or
+      ( COMPONENT = 'SAP_BASIS' and VERSION = '917' and (lpad(SP,4,'0'))  &lt; '0003' )
+        <!-- SAP_BASIS 917 SAPK-91703INSAPBASIS -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p4-CVSS 4.3] [CVE-2026-44750] CA-MDG-CMP-BP - Note 0003673181 missing and applicable using Correction Instruction" id="0003673181" operator="check_note:0003673181">
+      <compliant/>
+      <noncompliant>(
+      ( COMPONENT = 'S4CORE' and VERSION = '108' and lpad(SP,4,'0') between '0000' and '0004' )
+        <!-- S4CORE 108 108 - SAPK-10804INS4CORE  -->
+         or
+      ( COMPONENT = 'SAP_ABA' and VERSION = '816' and lpad(SP,4,'0') between '0000' and '9999' )
+        <!-- SAP_ABA 816 816 - ALL SUPP. PACKAGES -->
+     )
+      </noncompliant>
+    </checkitem>
+  </configstore>
+</targetsystem>
