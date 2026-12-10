@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This FRUN CSA policy contains rules to check the following HANA Security Notes published on PatchDay 2026-12:
+
+SAP HANA
+[p1-CVSS 9.1] 0003804938 HAN-DB - [CVE-2026-120172] Memory Corruption vulnerability in SAP HANA (network protocol handler) (Version 7)
+[p2-CVSS 7.5] 0003859058 HAN-DB-SEC - [Multiple CVEs] Multiple Vulnerabilities in CommonCryptoLib used by SAP HANA and SAP HANA Cloud (Version 6)
+
+SAP HANA + XSA
+[p1-CVSS 9.0] 0003808549 BC-CST-WDP - [CVE-2026-120161] Memory Corruption vulnerability in SAP Web Dispatcher (EPP Processing) (Version 7)
+
+SAP HANA XSA
+[p2-CVSS 7.5] 0003805394 BC-CST-DP - [CVE-2026-120174] Parsing/Deserialization Vulnerability in SAP Extended Passport (EPP) Processing (Version 4)
+
+
+The policy does not check the following Security Notes (covered by ABAP_SNotes_2026-12.xml or not applicable to HANA/XSA):
+
+[p1-CVSS 9.0] 0003808549 BC-CST-WDP - WebDispatcher and Content Server parts
+[p2-CVSS 8.1] 0003801685 BC-CST-IC - [CVE-2026-89109] Missing Authorization Check in SAP NetWeaver AS ABAP and ABAP Platform (ICM) (Version 3)
+[p2-CVSS 7.4] 0003850592 BC-CCM-MON - [CVE-2026-135833] Missing Authorization Check in SAP NetWeaver AS ABAP (CCMS Monitoring) (Version 11)
+[p2-CVSS 7.5] 0003769768 BC-SEC-CRYPTOLIB - [Multiple CVEs] Multiple Vulnerabilities in SAP NetWeaver (CommonCryptoLib) - CCL 8.6.6 (Version 9)
+[p2-CVSS 7.5] 0003809047 BC-CST-GW - [CVE-2026-120162] Information Disclosure Vulnerability in SAP Gateway (Version 6)
+[p2-CVSS 7.5] 0003830809 BC-CST-MS - [CVE-2026-120179] Information Disclosure Vulnerability in SAP NetWeaver (Message Server) (Version 6)
+[p2-CVSS 7.5] 0003805394 BC-CST-DP - Kernel/WebDispatcher parts
+[p2-CVSS 8.2] 0003809953 BC-FES-IGS - [CVE-2026-120008] Memory Corruption Vulnerability in SAP NetWeaver (Internet Graphics Service) (Version 9)
+[p2-CVSS 7.5] 0003809934 BC-FES-IGS - [CVE-2026-109807, CVE-2026-109806] Multiple Vulnerabilities in SAP NetWeaver (Internet Graphics Service) (Version 8)
+[p3-CVSS 6.5] 0003847729 PA-ESS-XX-WDA - [CVE-2026-135835] Multiple Vulnerabilities in SAP HCM (EA-HRRXX) (Version 9)
+[p3-CVSS 6.1] 0003678417 CA-DMS-OP - [CVE-2026-0505] Multiple vulnerabilities in BSP Applications of SAP Document Management System (Version 18)
+[p3-CVSS 4.3] 0003840427 PA-ESS-XX-WDA - [CVE-2026-135830] Multiple Vulnerabilities in SAP HCM Employee Profile (EA-HRGXX) (Version 5)
+[p3-CVSS 4.3] 0003794344 BC-XI-IS-WKB - [CVE-2026-120165] Missing Authorization Check in SAP NetWeaver Process Integration (ABAP XI Integration Engine) (Version 4)
+[p3-CVSS 5.9] 0003802248 BC-FES-IGS - [Multiple CVEs] Multiple Vulnerabilities in SAP NetWeaver (IGS) (Version 4)
+[p4-CVSS 4.3] 0003673181 CA-MDG-CMP-BP - [CVE-2026-44750] Missing Authorization check in SAP MDG (Review Match Groups Application) (Version 10)
+[p2-CVSS 7.5] 0003843777 BC-SRV-FP - [Multiple CVEs] Memory Corruption in SAP NetWeaver AS Java (Adobe Document Services) - OpenSSL 3.0.22 (Version 11)
+[p3-CVSS 6.6] 0003844406 MFG-MII - [CVE-2026-120176] SSRF in SAP Manufacturing Integration and Intelligence (MII) (XMII) (Version 9)
+[p3-CVSS 6.1] 0003838798 MFG-MII - [CVE-2026-120175] Open Redirect in SAP Manufacturing Integration and Intelligence (OEE) (Version 9)
+[p3-CVSS 6.1] 0003794300 EP-PIN-NAV - [CVE-2026-120170] Cross-Site Scripting (XSS) vulnerability in SAP NetWeaver Enterprise Portal (EP-BASIS) (Version 3)
+[p3-CVSS 5.4] 0003801121 EP-PIN-AI - [CVE-2026-120178] Cross-Site Scripting (XSS) vulnerability in SAP NetWeaver Enterprise Portal (EP-RUNTIME) (Version 4)
+[p3-CVSS 5.3] 0003839073 BC-XI-CON-JWS - [CVE-2026-120169] Missing Authentication Check in SAP NetWeaver Process Orchestration (JWS adapter) (SAP_XIAF) (Version 8)
+[p3-CVSS 4.3] 0003794055 BC-JAS-WEB - [CVE-2026-120167] Missing Authorization Check in SAP NetWeaver AS Java (Web Container) (ENGINEAPI) (Version 4)
+[p3-CVSS 4.3] 0003778287 BC-ESI-UDDI - [CVE-2026-120173] Information Disclosure in SAP NetWeaver Java (UDDI Client) (SR-UI) (Version 8)
+[p3-CVSS 5.3] 0003800143 BI-BIP-CM - [Multiple CVEs] Multiple Vulnerabilities in Oracle Java SE within SAP BusinessObjects BI Platform (Version 9)
+[p3-CVSS 6.8] 0003810436 BC-MID-SCC - [Multiple CVEs] Multiple Vulnerabilities in SAP Cloud Connector (Version 9)
+[p3-CVSS 5.2] 0003810430 BC-MID-SCC - [CVE-2026-144755] Code Injection in SAP Cloud Connector (Version 3)
+[p1-CVSS 10.0] 0003847861 SCC-COM - [CVE-2026-120171] Missing Authorization Check in SAP Commerce Cloud (yForms) (Version 6)
+[p1-CVSS 10.0] 0003850693 CP-XF-KY - [CVE-2026-120164] Authorization Bypass in SAP BTP Kyma Runtime (Version 2)
+[p1-CVSS 9.8] 0003848885 G-FUN-ED - [Multiple CVEs] Server-Side Template Injection in SEEBURGER BIS (Version 7)
+[p1-CVSS 9.6] 0003851941 CP-FND-S - [CVE-2026-120166] Code Injection in SAP Cloud SDK for JavaScript OpenAPI Generator (Version 1)
+[p1-CVSS 9.1] 0003846764 C-CLA-EN - [CVE-2026-91403] Improper Certificate Validation in SAP Commerce Cloud (Version 7)
+[p2-CVSS 8.1] 0003854530 EC-SCC-CLA-ENV-EMD - [CVE-2026-111497] Multiple Node.js Vulnerabilities in SAP Commerce Cloud JavaScript Storefront (Version 5)
+[p2-CVSS 7.5] 0003859176 BC-SYB-SQA - [Multiple CVEs] Multiple Vulnerabilities in CommonCryptoLib used by SAP SQL Anywhere (Version 7)
+[p2-CVSS 7.5] 0003859202 BC-SYB-IQ - [Multiple CVEs] Multiple Vulnerabilities in CommonCryptoLib used by SAP IQ (Version 6)
+[p3-CVSS 6.7] 0003848696 SBO-CRO-SEC - [CVE-2026-120168] DLL Hijacking in SAP Business One (SAP Business One is an SME product, not in FRUN configstores)
+[p4-CVSS 0.0] 0003854476 BC-CP-CF-OSAAS - Authentication to SAP BTP Object Store As A Service is failing (Service incident, not a vulnerability)
+
+
+SAP Security: PatchDay_2026-12
+Version: 001
+Date:    10.12.2026
+-->
+<targetsystem desc="SNotes of PatchDay: 2026-12 (HANA)" id="HPATCHDAY_2026-12" multisql="Yes" version="0000">
+  <!-- PRIO HOTNEWS -->
+  <!-- SAP HANA -->
+  <!-- [p1-CVSS 9.1] HAN-DB 0003804938 - [CVE-2026-120172] Memory Corruption vulnerability in SAP HANA (network protocol handler) (Version 7) -->
+  <configstore name="HDB_VERSION">
+    <checkitem desc="[p1-CVSS 9.1] [CVE-2026-120172] HAN-DB - HANA revision update required for SNote 3804938v7" id="0003804938_hdb" not_found="ignore">
+      <compliant>
+                 (  (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.07' AND substring(VALUE,0,11) &gt;= '2.00.079.11')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.08' AND substring(VALUE,0,11) &gt;= '2.00.089.05')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) &gt; '2.00.08' ))
+      </compliant>
+      <noncompliant>
+                 ( (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.07' AND NOT substring(VALUE,0,11) &gt;= '2.00.079.11')
+                 OR(NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.08' AND NOT substring(VALUE,0,11) &gt;= '2.00.089.05')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) &lt; '2.00.07'))
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- [p1-CVSS 9.0] BC-CST-WDP 0003808549 - [CVE-2026-120161] Memory Corruption vulnerability in SAP Web Dispatcher (EPP Processing) (Version 7) -->
+  <configstore name="HDB_VERSION">
+    <checkitem desc="[p1-CVSS 9.0] [CVE-2026-120161] BC-CST-WDP - HANA revision update required for SNote 3808549v7" id="0003808549_hdb" not_found="ignore">
+      <compliant>
+                 (  (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.07' AND substring(VALUE,0,11) &gt;= '2.00.079.11')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.08' AND substring(VALUE,0,11) &gt;= '2.00.089.04')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) &gt; '2.00.08' ))
+      </compliant>
+      <noncompliant>
+                 ( (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.07' AND NOT substring(VALUE,0,11) &gt;= '2.00.079.11')
+                 OR(NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.08' AND NOT substring(VALUE,0,11) &gt;= '2.00.089.04')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) &lt; '2.00.07'))
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- SAP Extended Application Services and Runtime (XSA) -->
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p1-CVSS 9.0] [CVE-2026-120161] BC-CST-WDP - XSA patch required for SNote 3808549v7" id="0003808549_xsa" not_found="ignore">
+      <compliant>   (( COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') = '0005' and lpad(PATCH,4,'0') &gt;= '0004' )
+                     or (COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') &gt;= '0006' ))
+      </compliant>
+      <complianttext/>
+      <noncompliant>   (( COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') = '0005' and lpad(PATCH,4,'0') &lt; '0004' )
+                     or (COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') &lt; '0005' ))
+      </noncompliant>
+      <noncomplianttext/>
+    </checkitem>
+  </configstore>
+  <!-- PRIO HIGH -->
+  <!-- SAP HANA -->
+  <!-- [p2-CVSS 7.5] HAN-DB-SEC 0003859058 - [Multiple CVEs] Multiple Vulnerabilities in CommonCryptoLib used by SAP HANA and SAP HANA Cloud (Version 6) -->
+  <configstore name="HDB_VERSION">
+    <checkitem desc="[p2-CVSS 7.5] [Multiple CVEs] HAN-DB-SEC - HANA revision update required for SNote 3859058v6" id="0003859058_hdb" not_found="ignore">
+      <compliant>
+                 (  (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.07' AND substring(VALUE,0,11) &gt;= '2.00.079.12')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.08' AND substring(VALUE,0,11) &gt;= '2.00.089.06')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) &gt; '2.00.08' ))
+      </compliant>
+      <noncompliant>
+                 ( (NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.07' AND NOT substring(VALUE,0,11) &gt;= '2.00.079.12')
+                 OR(NAME = 'VERSION' AND substring(VALUE,0,7) = '2.00.08' AND NOT substring(VALUE,0,11) &gt;= '2.00.089.06')
+                 OR (NAME = 'VERSION' AND substring(VALUE,0,7) &lt; '2.00.07'))
+      </noncompliant>
+    </checkitem>
+  </configstore>
+  <!-- [p2-CVSS 7.5] BC-CST-DP 0003805394 - [CVE-2026-120174] Parsing/Deserialization Vulnerability in SAP Extended Passport (EPP) Processing (Version 4) -->
+  <!-- SAP Extended Application Services and Runtime (XSA) -->
+  <configstore name="COMP_LEVEL">
+    <checkitem desc="[p2-CVSS 7.5] [CVE-2026-120174] BC-CST-DP - XSA patch required for SNote 3805394v4" id="0003805394_xsa" not_found="ignore">
+      <compliant>   (( COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') = '0005' and lpad(PATCH,4,'0') &gt;= '0006' )
+                     or (COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') &gt;= '0006' ))
+      </compliant>
+      <complianttext/>
+      <noncompliant>   (( COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') = '0005' and lpad(PATCH,4,'0') &lt; '0006' )
+                     or (COMPONENT = 'SAP_EXTENDED_APP_SERVICES' and VERSION = '1' and lpad(SP,4,'0') &lt; '0005' ))
+      </noncompliant>
+      <noncomplianttext/>
+    </checkitem>
+  </configstore>
+</targetsystem>
