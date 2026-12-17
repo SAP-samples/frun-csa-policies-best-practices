@@ -380,11 +380,9 @@ Date:    10.09.2026
     </checkitem>
   </configstore>
   <!-- PRIO MEDIUM -->
-  <!-- ABAP Kernel + Java Kernel -->
+    <!-- ABAP Kernel + Java Kernel -->
   <!-- ============================================================================= -->
-  <!-- [p3-CVSS 6.5] BC-CST-IC 0003750721 - [CVE-2026-76968] Information Disclosure   -->
-  <!-- vulnerability in SAP Web Dispatcher, Internet Communication Manager and        -->
-  <!-- SAP Content Server (Version 10), Released 08.09.2026                            -->
+  <!-- [p3-CVSS 6.5] BC-CST-IC 0003750721 - [CVE-2026-76968] Information Disclosure vulnerability in SAP Web Dispatcher, Internet Communication Manager and SAP Content Server (Version 10)                           -->
   <!--                                                                                -->
   <!-- Affected (standard config):        7.22, 7.53, 7.54                            -->
   <!-- Affected ONLY if ALLOWPUB=TRUE:    7.77, 7.93, 9.16                            -->
@@ -427,13 +425,12 @@ Date:    10.09.2026
     <checkitem desc="[p3-CVSS 6.5] [CVE-2026-76968] BC-CST-IC - Kernel patch required for SNote 3750721v10 (only if ALLOWPUB=TRUE)" id="0003750721_k" not_found="ignore">
       <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0912'</compliant>
       <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0912'</noncompliant>
-      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+      <joinstore name="SAP_KERNEL">
         <joincompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joincompliant>
         <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '777_REL'</joinnoncompliant>
       </joinstore>
-      <!-- Prerequisite: only affected when ALLOWPUB=TRUE is present.
-           no_data_found="No" => absence of the parameter is treated as not-affected. -->
-      <joinstore name="ABAP_INSTANCE_PAHI">
+      <!-- Prerequisite: only affected when ALLOWPUB=TRUE is present. -->
+      <joinstore name="ABAP_INSTANCE_PAHI" no_data_found="Yes">
         <joincompliant>NAME like 'icm/HTTP/admin_%' and upper(VALUE) like '%ALLOWPUB=TRUE%'</joincompliant>
         <joinnoncompliant>NAME like 'icm/HTTP/admin_%' and upper(VALUE) like '%ALLOWPUB=TRUE%'</joinnoncompliant>
       </joinstore>
@@ -442,11 +439,11 @@ Date:    10.09.2026
     <checkitem desc="[p3-CVSS 6.5] [CVE-2026-76968] BC-CST-IC - Kernel patch required for SNote 3750721v10 (only if ALLOWPUB=TRUE)" id="0003750721_k" not_found="ignore">
       <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0401'</compliant>
       <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0401'</noncompliant>
-      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+      <joinstore name="SAP_KERNEL">
         <joincompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joincompliant>
         <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '793_REL'</joinnoncompliant>
       </joinstore>
-      <joinstore name="ABAP_INSTANCE_PAHI">
+      <joinstore name="ABAP_INSTANCE_PAHI" no_data_found="Yes">
         <joincompliant>NAME like 'icm/HTTP/admin_%' and upper(VALUE) like '%ALLOWPUB=TRUE%'</joincompliant>
         <joinnoncompliant>NAME like 'icm/HTTP/admin_%' and upper(VALUE) like '%ALLOWPUB=TRUE%'</joinnoncompliant>
       </joinstore>
@@ -455,11 +452,11 @@ Date:    10.09.2026
     <checkitem desc="[p3-CVSS 6.5] [CVE-2026-76968] BC-CST-IC - Kernel patch required for SNote 3750721v10 (only if ALLOWPUB=TRUE)" id="0003750721_k" not_found="ignore">
       <compliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &gt;= '0100'</compliant>
       <noncompliant>NAME = 'KERN_PATCHLEVEL' and lpad(VALUE,4,'0') &lt; '0100'</noncompliant>
-      <joinstore name="SAP_KERNEL" no_data_found="Yes">
+      <joinstore name="SAP_KERNEL">
         <joincompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joincompliant>
         <joinnoncompliant>NAME = 'KERN_REL' and VALUE = '916_REL'</joinnoncompliant>
       </joinstore>
-      <joinstore name="ABAP_INSTANCE_PAHI">
+      <joinstore name="ABAP_INSTANCE_PAHI" no_data_found="Yes">
         <joincompliant>NAME like 'icm/HTTP/admin_%' and upper(VALUE) like '%ALLOWPUB=TRUE%'</joincompliant>
         <joinnoncompliant>NAME like 'icm/HTTP/admin_%' and upper(VALUE) like '%ALLOWPUB=TRUE%'</joinnoncompliant>
       </joinstore>
@@ -492,6 +489,7 @@ Date:    10.09.2026
       </joinstore>
     </checkitem>
   </configstore>
+
   <!-- ABAP -->
   <!-- [p3-CVSS 6.5] FIN-CS-ICR 0003756450 - [CVE-2026-44766] SQL Injection vulnerability in SAP S/4HANA (Intercompany Matching and Reconciliation) (Version 3) -->
   <configstore name="ABAP_NOTES">
